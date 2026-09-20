@@ -21,4 +21,6 @@ services:
     capacity: 10Gi
   photoprism:
     capacity: 500Gi
+  pihole:
+    capacity: 5Gi
 
