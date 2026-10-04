@@ -30,4 +30,7 @@ services:
   pihole:
     node: k3d-homelab-dev-cluster-server-0
     path: /tmp/service-data/pihole-storage
+  mediastack:
+    node: k3d-homelab-dev-cluster-server-0
+    path: /tmp/service-data/mediastack-storage
 

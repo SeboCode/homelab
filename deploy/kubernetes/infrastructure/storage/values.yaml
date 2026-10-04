@@ -23,4 +23,6 @@ services:
     capacity: 500Gi
   pihole:
     capacity: 5Gi
+  mediastack:
+    capacity: 250Gi
 
