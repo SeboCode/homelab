@@ -21,4 +21,11 @@ ports:
   - port: 21001:21001/udp
     nodeFilters:
       - loadbalancer
+  # pihole DNS port (LoadBalancer Service `dns`)
+  - port: 20453:53/tcp
+    nodeFilters:
+      - loadbalancer
+  - port: 20453:53/udp
+    nodeFilters:
+      - loadbalancer
 

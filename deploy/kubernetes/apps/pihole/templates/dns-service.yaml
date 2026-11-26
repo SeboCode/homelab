@@ -1,0 +1,22 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dns
+  namespace: {{ .Values.namespace }}
+spec:
+  # Exposed on the nodes by k3s ServiceLB. LAN clients query the nodes on
+  # dnsServicePort directly.
+  type: LoadBalancer
+  selector:
+    app: server
+  ports:
+    - name: dns-tcp
+      port: {{ .Values.server.dnsServicePort }}
+      targetPort: {{ .Values.server.dnsContainerPort }}
+      protocol: TCP
+    - name: dns-udp
+      port: {{ .Values.server.dnsServicePort }}
+      targetPort: {{ .Values.server.dnsContainerPort }}
+      protocol: UDP
+

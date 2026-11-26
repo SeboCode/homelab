@@ -18,6 +18,7 @@ spec:
       labels:
         app: server
         connectsToInternet: "true"
+        exposedByLoadBalancer: "true"
     spec:
       containers:
         - name: server
@@ -36,22 +37,17 @@ spec:
             - name: FTLCONF_dns_listeningMode
               value: "all"
             - name: FTLCONF_dns_port
-              value: {{ .Values.server.dnsPort | quote }}
+              value: {{ .Values.server.dnsContainerPort | quote }}
             - name: FTLCONF_dns_upstreams
               value: {{ .Values.server.dnsUpstreams | quote }}
             # Array-type FTLCONF settings are semicolon-delimited, per upstream docs.
             - name: FTLCONF_misc_dnsmasq_lines
               value: {{ join ";" .Values.server.dnsmasqLines | quote }}
           ports:
-            - name: http
-              containerPort: {{ .Values.server.port }}
-            - name: dns-tcp
-              containerPort: {{ .Values.server.dnsPort }}
-              hostPort: {{ .Values.server.dnsHostPort }}
+            - containerPort: {{ .Values.server.port }}
+            - containerPort: {{ .Values.server.dnsContainerPort }}
               protocol: TCP
-            - name: dns-udp
-              containerPort: {{ .Values.server.dnsPort }}
-              hostPort: {{ .Values.server.dnsHostPort }}
+            - containerPort: {{ .Values.server.dnsContainerPort }}
               protocol: UDP
           volumeMounts:
             - name: storage
@@ -67,3 +63,4 @@ spec:
         - name: storage
           persistentVolumeClaim:
             claimName: pihole-storage
+

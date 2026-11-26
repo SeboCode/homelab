@@ -2,3 +2,4 @@
 environment: prod
 server:
   host: "pihole.homelab.mikemarti.ch"
+
