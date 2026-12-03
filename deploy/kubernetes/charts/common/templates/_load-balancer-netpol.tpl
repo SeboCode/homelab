@@ -12,16 +12,12 @@ spec:
   policyTypes:
     - Ingress
   ingress:
-    # k3s ServiceLB forwards LoadBalancer traffic through its own pods in
-    # kube-system, with their pod IP as source.
+    # Traffic to a node IP is forwarded by kube-proxy directly to the pod and
+    # masqueraded on the way, so its source is a node address, not the client or
+    # a ServiceLB pod. The exposed ports are therefore open to any source.
     - from:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: kube-system
-          podSelector:
-            matchLabels:
-              svccontroller.k3s.cattle.io/svcname: {{ .svcName }}
-              svccontroller.k3s.cattle.io/svcnamespace: {{ .svcNamespace }}
+        - ipBlock:
+            cidr: 0.0.0.0/0
       ports:
         {{- range $protocol, $port := .ports }}
         - protocol: {{ $protocol }}

@@ -3,7 +3,6 @@
     "Values" .Values
     "Release" .Release
     "svcName" "sync"
-    "svcNamespace" .Values.namespace
     "ports" (dict
       "TCP" .Values.server.syncContainerPort
       "UDP" .Values.server.syncContainerPort
