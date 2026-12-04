@@ -1,0 +1,18 @@
+---
+namespace: pihole
+timezone: Europe/Zurich
+storage:
+  capacity: 5Gi
+server:
+  image:
+    tag: "2025.11.1"
+  port: 8080
+  dnsContainerPort: 8053
+  dnsServicePort: 53
+  dnsUpstreams: "1.1.1.1;1.0.0.1;8.8.8.8;8.8.4.4"
+  dnsmasqLines:
+    # Dev hostnames are forwarded upstream (`#` = default servers) instead of being
+    # caught by the wildcard below.
+    - "server=/dev.homelab.mikemarti.ch/#"
+    - "address=/homelab.mikemarti.ch/192.168.1.4"
+

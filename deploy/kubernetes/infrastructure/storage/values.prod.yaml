@@ -27,4 +27,7 @@ services:
   photoprism:
     node: charon
     path: /service-data/photoprism-storage
+  pihole:
+    node: daisy
+    path: /mnt/data/pihole-storage
 

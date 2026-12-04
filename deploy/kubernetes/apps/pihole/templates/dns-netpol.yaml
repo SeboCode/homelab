@@ -1,0 +1,11 @@
+{{-
+  $args := dict
+    "Values" .Values
+    "Release" .Release
+    "svcName" "dns"
+    "ports" (dict
+      "TCP" .Values.server.dnsContainerPort
+      "UDP" .Values.server.dnsContainerPort
+    )
+-}}
+{{ include "common.netpol.loadBalancer" $args }}
