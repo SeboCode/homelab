@@ -30,4 +30,7 @@ services:
   pihole:
     node: daisy
     path: /mnt/data/pihole-storage
+  mediastack:
+    node: charon
+    path: /service-data/mediastack-storage
 

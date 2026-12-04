@@ -1,0 +1,48 @@
+{{-
+  $args := dict
+    "Values" .Values
+    "Release" .Release
+    "appName" "radarr"
+    "port" .Values.radarr.port
+-}}
+{{ include "common.netpol.traefik" $args }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: radarr-netpol-egress
+  namespace: {{ .Values.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      connectsToRadarr: "true"
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: radarr
+      ports:
+        - protocol: TCP
+          port: {{ .Values.radarr.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: radarr-netpol-connects-ingress
+  namespace: {{ .Values.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app: radarr
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              connectsToRadarr: "true"
+      ports:
+        - protocol: TCP
+          port: {{ .Values.radarr.port }}

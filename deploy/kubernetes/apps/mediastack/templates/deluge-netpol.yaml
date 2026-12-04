@@ -1,0 +1,48 @@
+{{-
+  $args := dict
+    "Values" .Values
+    "Release" .Release
+    "appName" "deluge"
+    "port" .Values.deluge.port
+-}}
+{{ include "common.netpol.traefik" $args }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deluge-netpol-egress
+  namespace: {{ .Values.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      connectsToDeluge: "true"
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: deluge
+      ports:
+        - protocol: TCP
+          port: {{ .Values.deluge.port }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deluge-netpol-connects-ingress
+  namespace: {{ .Values.namespace }}
+spec:
+  podSelector:
+    matchLabels:
+      app: deluge
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              connectsToDeluge: "true"
+      ports:
+        - protocol: TCP
+          port: {{ .Values.deluge.port }}
