@@ -10,3 +10,4 @@ sonarr:
   host: "sonarr.homelab.mikemarti.ch"
 jellyfin:
   host: "jellyfin.homelab.mikemarti.ch"
+

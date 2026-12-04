@@ -9,4 +9,5 @@ spec:
     app: radarr
   ports:
     - port: {{ .Values.radarr.port }}
-      targetPort: 7878
+      targetPort: {{ .Values.radarr.port }}
+

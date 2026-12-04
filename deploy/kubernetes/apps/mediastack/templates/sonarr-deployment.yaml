@@ -6,6 +6,9 @@ metadata:
   namespace: {{ .Values.namespace }}
 spec:
   replicas: 1
+  # There should only be one instance running at the same time to not interfere with the mounted data.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: sonarr
@@ -14,6 +17,7 @@ spec:
       labels:
         app: sonarr
         connectsToDeluge: "true"
+        connectsToInternet: "true"
     spec:
       containers:
         - name: sonarr
@@ -26,7 +30,7 @@ spec:
             - name: TZ
               value: "Europe/Zurich"
           ports:
-            - containerPort: 8989
+            - containerPort: {{ .Values.sonarr.port }}
           volumeMounts:
             - name: storage
               mountPath: /config
@@ -40,4 +44,5 @@ spec:
       volumes:
         - name: storage
           persistentVolumeClaim:
-            claimName: mediastack-storage
+            claimName: {{ .Values.namespace }}-storage
+

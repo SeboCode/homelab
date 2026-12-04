@@ -9,4 +9,5 @@ spec:
     app: jellyfin
   ports:
     - port: {{ .Values.jellyfin.port }}
-      targetPort: 8096
+      targetPort: {{ .Values.jellyfin.port }}
+

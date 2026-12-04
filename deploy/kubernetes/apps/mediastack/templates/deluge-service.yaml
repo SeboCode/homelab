@@ -9,4 +9,5 @@ spec:
     app: deluge
   ports:
     - port: {{ .Values.deluge.port }}
-      targetPort: 8112
+      targetPort: {{ .Values.deluge.port }}
+

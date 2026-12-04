@@ -9,4 +9,5 @@ spec:
     app: prowlarr
   ports:
     - port: {{ .Values.prowlarr.port }}
-      targetPort: 9696
+      targetPort: {{ .Values.prowlarr.port }}
+

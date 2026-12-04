@@ -9,4 +9,5 @@ spec:
     app: sonarr
   ports:
     - port: {{ .Values.sonarr.port }}
-      targetPort: 8989
+      targetPort: {{ .Values.sonarr.port }}
+

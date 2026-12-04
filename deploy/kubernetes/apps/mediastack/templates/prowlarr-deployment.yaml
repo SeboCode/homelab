@@ -6,6 +6,9 @@ metadata:
   namespace: {{ .Values.namespace }}
 spec:
   replicas: 1
+  # There should only be one instance running at the same time to not interfere with the mounted data.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: prowlarr
@@ -15,6 +18,7 @@ spec:
         app: prowlarr
         connectsToRadarr: "true"
         connectsToSonarr: "true"
+        connectsToInternet: "true"
     spec:
       containers:
         - name: prowlarr
@@ -27,7 +31,7 @@ spec:
             - name: TZ
               value: "Europe/Zurich"
           ports:
-            - containerPort: 9696
+            - containerPort: {{ .Values.prowlarr.port }}
           volumeMounts:
             - name: storage
               mountPath: /config
@@ -35,4 +39,5 @@ spec:
       volumes:
         - name: storage
           persistentVolumeClaim:
-            claimName: mediastack-storage
+            claimName: {{ .Values.namespace }}-storage
+
